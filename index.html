@@ -50,9 +50,10 @@ section{min-height:100vh;display:flex;flex-direction:column;align-items:center;j
 .nav button{animation:none;padding:8px 26px}
 
 #wall{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1000px}
-.pol{background:#fff;padding:10px 10px 36px;border-radius:4px;width:min(42vw,220px);box-shadow:0 10px 30px #0008;transform:rotate(var(--r));transition:transform .4s;cursor:pointer}
+.pol{background:#fff;padding:10px 10px 8px;border-radius:4px;width:min(42vw,220px);box-shadow:0 10px 30px #0008;transform:rotate(var(--r));transition:transform .4s;cursor:pointer}
 .pol:hover{transform:rotate(0) scale(1.08)}
 .pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pol p{font-family:'Great Vibes',cursive;color:#5a1150;font-size:1.35rem;line-height:1.2;padding-top:8px;min-height:2.4rem}
 
 #letter{max-width:640px;font-size:1.45rem;line-height:1.75;white-space:pre-line;background:#ffffff12;border:1px solid #ffffff2c;border-radius:20px;padding:30px 24px;min-height:200px;backdrop-filter:blur(6px)}
 
@@ -92,7 +93,7 @@ section{min-height:100vh;display:flex;flex-direction:column;align-items:center;j
 
 <section id="memories">
   <h2>Our Beautiful Memories</h2>
-  <div id="show"><div class="empty">Put 1.jpg, 2.jpg, 3.jpg … next to this file ❤</div></div>
+  <div id="show"><div class="empty">Put 1.jpeg, 2.jpeg, 3.jpeg … next to this file ❤</div></div>
   <div class="script" id="cap"></div>
   <div class="nav"><button id="prev">‹</button><button id="next">›</button></div>
 </section>
@@ -146,9 +147,9 @@ const LETTER = `My dearest ${HER},
 
 Another year is ending, and the best part of it was having you beside me.
 
-Thank you for your patience, your laughter, and for making every place feel like home.
+Thank you for your love, your laughter, and even your sweet anger, and for making every place feel like home.
 
-In the new year, I wish you joy, good health, courage for every new beginning, and all the success you dream of. I will be right next to you, cheering the loudest.
+In the new year, I wish you everything you deserve and all the success you dream of. I will be right next to you, today and always, cheering the loudest.
 
 Happy New Year, my love.
 
@@ -193,7 +194,8 @@ function addPhoto(src, i){
   $("show").appendChild(s); slides.push(s);
   const p = document.createElement("div");
   p.className = "pol"; p.style.setProperty("--r", ((i % 2 ? 1 : -1) * (2 + i % 4)) + "deg");
-  p.innerHTML = `<img src="${src}" loading="lazy" alt="">`;
+  p.innerHTML = `<img src="${src}" loading="lazy" alt=""><p></p>`;
+  p.querySelector("p").textContent = CAPTIONS[i % CAPTIONS.length];
   p.onclick = () => { $("zoomed").querySelector("img").src = src; $("zoomed").style.display = "flex"; };
   $("wall").appendChild(p);
   if(i === 0) go(0);
