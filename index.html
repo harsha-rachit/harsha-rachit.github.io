@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy New Year, My Love ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#ff5c8a;--gold:#ffd98e;--cream:#fff4ee}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--cream);text-align:center;overflow-x:hidden;
+ background:linear-gradient(-45deg,#14062b,#4a0d45,#8a1548,#1b0b4a);background-size:400% 400%;animation:sky 18s ease infinite}
+@keyframes sky{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2,.script{font-family:'Great Vibes',cursive;font-weight:400}
+h1{font-size:clamp(3rem,13vw,7rem);line-height:1.15;color:var(--gold);text-shadow:0 0 12px var(--rose),0 0 34px var(--rose);animation:glow 2.4s ease-in-out infinite alternate}
+h2{font-size:clamp(2.4rem,9vw,4rem);color:var(--gold);margin-bottom:28px}
+@keyframes glow{to{text-shadow:0 0 22px var(--gold),0 0 60px var(--rose)}}
+button{font-family:inherit;font-size:1.3rem;padding:14px 34px;border:0;border-radius:50px;color:#fff;cursor:pointer;
+ background:linear-gradient(90deg,#ff5c8a,#c9378f);box-shadow:0 0 25px #ff5c8a99;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+
+#gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;
+ background:radial-gradient(circle,#5a1150,#12041f 75%);transition:opacity 1.2s,visibility 1.2s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate .big{font-size:5rem;animation:beat 1.6s infinite}
+#gate p{font-size:1.5rem}
+
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 18px;position:relative;z-index:1}
+.sub{font-size:clamp(1.3rem,4.5vw,1.8rem);font-style:italic;margin:12px 0 30px}
+#clock{display:flex;gap:12px}
+#clock div{min-width:76px;padding:14px 8px;border-radius:16px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(6px)}
+#clock b{display:block;font-size:2.4rem;color:var(--gold)}
+.down{margin-top:40px;font-size:2rem;animation:bob 1.5s infinite;color:var(--cream);text-decoration:none}
+@keyframes bob{50%{transform:translateY(12px)}}
+
+#show{position:relative;width:min(92vw,720px);height:min(70vh,640px);border-radius:24px;overflow:hidden;
+ border:3px solid #ffd98e99;box-shadow:0 0 50px #ff5c8a88;background:#1c0826}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}
+.slide.on{opacity:1}
+.slide .blur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) brightness(.55)}
+.slide .main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide.on .main{animation:zoom 6s ease-out forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.empty{display:flex;align-items:center;justify-content:center;height:100%;padding:30px;font-size:1.5rem}
+#cap{font-size:2.2rem;margin:18px 0;min-height:3rem;color:var(--gold)}
+.nav{display:flex;gap:16px}
+.nav button{animation:none;padding:8px 26px}
+
+#wall{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1000px}
+.pol{background:#fff;padding:10px 10px 36px;border-radius:4px;width:min(42vw,220px);box-shadow:0 10px 30px #0008;transform:rotate(var(--r));transition:transform .4s;cursor:pointer}
+.pol:hover{transform:rotate(0) scale(1.08)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+
+#letter{max-width:640px;font-size:1.45rem;line-height:1.75;white-space:pre-line;background:#ffffff12;border:1px solid #ffffff2c;border-radius:20px;padding:30px 24px;min-height:200px;backdrop-filter:blur(6px)}
+
+#cards{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:900px}
+.card{width:min(42vw,200px);height:180px;perspective:800px;cursor:pointer}
+.card div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.card.flip div{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .f{background:linear-gradient(135deg,#ff5c8a,#8e2a8b);font-size:3rem}
+.card .b{background:var(--cream);color:#5a1150;transform:rotateY(180deg);font-size:1.25rem;font-weight:600}
+
+#secret{display:none;margin-top:30px;font-size:3rem;color:var(--gold)}
+#zoomed{position:fixed;inset:0;z-index:15;background:#000e;display:none;align-items:center;justify-content:center}
+#zoomed img{max-width:94%;max-height:92%;border-radius:12px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="big">💌</div>
+  <h2 id="gateName"></h2>
+  <p>I made something just for you…</p>
+  <button id="open">Open your surprise ❤</button>
+</div>
+
+<canvas id="fx"></canvas>
+
+<section>
+  <h1 id="title">Counting down to our New Year</h1>
+  <p class="sub" id="subtitle"></p>
+  <div id="clock">
+    <div><b id="d">0</b>days</div><div><b id="h">0</b>hrs</div><div><b id="m">0</b>min</div><div><b id="s">0</b>sec</div>
+  </div>
+  <a class="down" href="#memories">⌄</a>
+</section>
+
+<section id="memories">
+  <h2>Our Beautiful Memories</h2>
+  <div id="show"><div class="empty">Put 1.jpg, 2.jpg, 3.jpg … next to this file ❤</div></div>
+  <div class="script" id="cap"></div>
+  <div class="nav"><button id="prev">‹</button><button id="next">›</button></div>
+</section>
+
+<section>
+  <h2>Little Moments</h2>
+  <div id="wall"></div>
+</section>
+
+<section>
+  <h2>A Letter For You</h2>
+  <div id="letter"></div>
+</section>
+
+<section>
+  <h2>Why I Love You</h2>
+  <p class="sub">Tap each heart</p>
+  <div id="cards"></div>
+</section>
+
+<section>
+  <h2>One last thing…</h2>
+  <button id="last">Press me, my love</button>
+  <div class="script" id="secret"></div>
+</section>
+
+<div id="zoomed"><img alt=""></div>
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+/* ========= EDIT ONLY THIS PART ========= */
+const HER = "Harsha";
+const ME  = "Rachit";
+
+// One caption per photo, in order: 1.jpg, 2.jpg, ...
+const CAPTIONS = [
+  "My favourite person",
+  "You and me",
+  "That smile of yours",
+  "My happy place",
+  "Still falling for you",
+  "Forever, please"
+];
+
+const LETTER = `My dearest ${HER},
+
+Another year is ending, and the best part of it was having you beside me.
+
+Thank you for your patience, your laughter, and for making every place feel like home.
+
+In the new year, I wish you joy, good health, courage for every new beginning, and all the success you dream of. I will be right next to you, cheering the loudest.
+
+Happy New Year, my love.
+
+Forever yours,
+${ME}`;
+
+const REASONS = [
+  "Your smile fixes my worst days",
+  "You believe in me",
+  "Your kind heart",
+  "The way you laugh",
+  "Your strength",
+  "Because you are you"
+];
+
+const SECRET = "I love you, today and always ❤";
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+$("gateName").textContent = "For " + HER;
+$("subtitle").textContent = HER + ", a new year with you is the best gift.";
+
+/* photos: finds 1, 2, 3 ... automatically */
+const EXT = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
+const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(src); i.onerror = () => ok(null); i.src = src; });
+async function findPhotos(){
+  const list = [];
+  for(let n = 1; n <= 100; n++){
+    let hit = null;
+    for(const e of EXT){ hit = await load(n + "." + e); if(hit) break; }
+    if(!hit) break;
+    list.push(hit);
+    addPhoto(hit, list.length - 1);
+  }
+}
+let slides = [], cur = 0, timer;
+function addPhoto(src, i){
+  if(i === 0) $("show").innerHTML = "";
+  const s = document.createElement("div");
+  s.className = "slide";
+  s.innerHTML = `<img class="blur" src="${src}" alt=""><img class="main" src="${src}" alt="">`;
+  $("show").appendChild(s); slides.push(s);
+  const p = document.createElement("div");
+  p.className = "pol"; p.style.setProperty("--r", ((i % 2 ? 1 : -1) * (2 + i % 4)) + "deg");
+  p.innerHTML = `<img src="${src}" loading="lazy" alt="">`;
+  p.onclick = () => { $("zoomed").querySelector("img").src = src; $("zoomed").style.display = "flex"; };
+  $("wall").appendChild(p);
+  if(i === 0) go(0);
+}
+function go(n){
+  if(!slides.length) return;
+  slides[cur].classList.remove("on");
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add("on");
+  $("cap").textContent = CAPTIONS[cur % CAPTIONS.length];
+  clearInterval(timer); timer = setInterval(() => go(cur + 1), 4500);
+}
+$("prev").onclick = () => go(cur - 1);
+$("next").onclick = () => go(cur + 1);
+let x0 = null;
+$("show").addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+$("show").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - x0; if(Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+$("zoomed").onclick = () => $("zoomed").style.display = "none";
+findPhotos();
+
+/* reason cards */
+REASONS.forEach(r => {
+  const c = document.createElement("div");
+  c.className = "card";
+  c.innerHTML = `<div><span class="f">❤</span><span class="b"></span></div>`;
+  c.querySelector(".b").textContent = r;
+  c.onclick = () => c.classList.toggle("flip");
+  $("cards").appendChild(c);
+});
+
+/* typing letter */
+new IntersectionObserver((e, o) => {
+  if(!e[0].isIntersecting) return;
+  o.disconnect();
+  let i = 0; const chars = [...LETTER];
+  const t = setInterval(() => { $("letter").textContent += chars[i++]; if(i >= chars.length) clearInterval(t); }, 35);
+}, {threshold:.4}).observe($("letter"));
+
+/* countdown to 1 Jan 2027, in her phone's local time */
+const NY = new Date(2027, 0, 1).getTime();
+let celebrated = false;
+function tick(){
+  const left = NY - Date.now();
+  if(left <= 0){
+    $("title").textContent = "Happy New Year 2027!";
+    $("clock").classList.add("hide");
+    if(!celebrated){ celebrated = true; for(let k = 0; k < 14; k++) setTimeout(firework, k * 350); }
+    return;
+  }
+  const s = Math.floor(left / 1000);
+  $("d").textContent = Math.floor(s / 86400);
+  $("h").textContent = Math.floor(s / 3600) % 24;
+  $("m").textContent = Math.floor(s / 60) % 60;
+  $("s").textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+
+/* stars, floating hearts, fireworks */
+const cv = $("fx"), g = cv.getContext("2d");
+let W, H, stars = [], hearts = [], sparks = [];
+function size(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  stars = Array.from({length:110}, () => ({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.3, p:Math.random()*7}));
+}
+size(); addEventListener("resize", size);
+const rnd = (a,b) => a + Math.random()*(b-a);
+function heart(x, y, s, vy){ hearts.push({x, y, s, vy, p:rnd(0,7), c:["#ff5c8a","#ff8fb1","#ffd98e","#e0479e"][Math.random()*4|0]}); }
+function firework(){
+  const x = rnd(W*.15, W*.85), y = rnd(H*.1, H*.5), hue = rnd(0,360);
+  for(let i = 0; i < 70; i++){ const a = i/70*Math.PI*2, v = rnd(1,5); sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, hue}); }
+}
+function draw(t){
+  g.clearRect(0,0,W,H);
+  g.fillStyle = "#fff";
+  stars.forEach(s => { g.globalAlpha = .35 + .65*Math.abs(Math.sin(t/700 + s.p)); g.beginPath(); g.arc(s.x,s.y,s.r,0,7); g.fill(); });
+  if(Math.random() < .05) heart(rnd(0,W), H+20, rnd(12,28), rnd(.6,1.6));
+  hearts = hearts.filter(h => h.y > -40);
+  hearts.forEach(h => { h.y -= h.vy; h.x += Math.sin(t/600 + h.p)*.6; g.globalAlpha = .75; g.fillStyle = h.c; g.font = h.s + "px serif"; g.fillText("♥", h.x, h.y); });
+  sparks = sparks.filter(p => p.life > 0);
+  sparks.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04; p.vx *= .98; p.life -= .012; g.globalAlpha = Math.max(p.life,0); g.fillStyle = `hsl(${p.hue},100%,70%)`; g.beginPath(); g.arc(p.x,p.y,2.2,0,7); g.fill(); });
+  g.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+addEventListener("click", e => { for(let i = 0; i < 5; i++) heart(e.clientX + rnd(-30,30), e.clientY + rnd(-10,20), rnd(14,26), rnd(1.5,3)); });
+
+$("open").onclick = () => {
+  $("gate").classList.add("gone");
+  $("music").play().catch(() => {});
+  for(let k = 0; k < 4; k++) setTimeout(firework, k * 400);
+};
+$("last").onclick = () => {
+  $("secret").textContent = SECRET;
+  $("secret").style.display = "block";
+  for(let k = 0; k < 12; k++) setTimeout(firework, k * 300);
+  for(let k = 0; k < 80; k++) heart(rnd(0,W), H + rnd(0,200), rnd(16,36), rnd(2,4));
+};
+</script>
+</body>
+</html>
